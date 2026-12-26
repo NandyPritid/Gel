@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Something Sweet is Coming Soon 🍦</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%);
+            color: #3d2c2e;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating sprinkles background */
+        .sprinkle {
+            position: absolute;
+            width: 8px;
+            height: 20px;
+            border-radius: 4px;
+            opacity: 0.6;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .container {
+            padding: 2rem;
+            max-width: 700px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .ice-cream {
+            font-size: 5rem;
+            display: inline-block;
+            animation: wobble 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-5deg) translateY(0); }
+            50% { transform: rotate(5deg) translateY(-15px); }
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 1rem 0 0.5rem;
+            background: linear-gradient(90deg, #d63384, #6f42c1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: #5a3e42;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* Countdown */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1rem 1.2rem;
+            min-width: 80px;
+            box-shadow: 0 8px 25px rgba(214, 51, 132, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #d63384;
+        }
+
+        .time-box small {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #6b4a4e;
+        }
+
+        /* Email signup */
+        .signup {
+            margin: 2rem 0;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .signup h3 {
+            margin-bottom: 0.5rem;
+            color: #3d2c2e;
+        }
+
+        .signup p {
+            font-size: 0.95rem;
+            color: #6b4a4e;
+            margin-bottom: 1rem;
+        }
+
+        .signup form {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .signup input {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid transparent;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: white;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .signup input:focus {
+            border-color: #d63384;
+        }
+
+        .signup button {
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #d63384, #6f42c1);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .signup button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(214, 51, 132, 0.3);
+        }
+
+        .success-msg {
+            color: #198754;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        /* Feature teasers */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.2rem 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature .emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature h4 {
+            font-size: 0.95rem;
+            color: #3d2c2e;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature p {
+            font-size: 0.8rem;
+            color: #6b4a4e;
+        }
+
+        /* Social */
+        .social {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .social a:hover {
+            transform: translateY(-3px) scale(1.1);
+            background: white;
+        }
+
+        footer {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #6b4a4e;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .tagline { font-size: 1rem; }
+            .time-box span { font-size: 1.6rem; }
+            .time-box { min-width: 65px; padding: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sprinkles will be generated by JS -->
+
+    <div class="container">
+        <div class="ice-cream">🍦</div>
+        <h1>Something Sweet is Coming</h1>
+        <p class="tagline">Handcrafted ice cream, crafted with love. We're churning up something special for you.</p>
+
+        <!-- Countdown -->
+        <div class="countdown" id="countdown">
+            <div class="time-box"><span id="days">00</span><small>Days</small></div>
+            <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+            <div class="time-box"><span id="minutes">00</span><small>Minutes</small></div>
+            <div class="time-box"><span id="seconds">00</span><small>Seconds</small></div>
+        </div>
+
+        <!-- Email Signup -->
+        <div class="signup">
+            <h3>🎁 Get a Free Scoop on Launch Day!</h3>
+            <p>Sign up now and be the first to taste our flavors. Plus, earn loyalty points from day one.</p>
+            <form id="signupForm">
+                <input type="email" placeholder="your@email.com" required id="emailInput">
+                <button type="submit">Reserve My Scoop</button>
+            </form>
+            <p class="success-msg" id="successMsg">🎉 You're in! Check your email for your welcome reward.</p>
+        </div>
+
+        <!-- Feature Teasers -->
+        <div class="features">
+            <div class="feature">
+                <span class="emoji">🍨</span>
+                <h4>Artisan Flavors</h4>
+                <p>Unique recipes crafted daily</p>
+            </div>
+            <div class="feature">
+                <span class="emoji">⭐</span>
+                <h4>Rate & Earn</h4>
+                <p>Feedback earns you free scoops</p>
+            </div>
+            <div class="feature">
+                <span class="emoji">🎁</span>
+                <h4>Loyalty Rewards</h4>
+                <p>Every 7th scoop is on us</p>
+            </div>
+            <div class="feature">
+                <span class="emoji">🛵</span>
+                <h4>Quick Delivery</h4>
+                <p>Order via Swiggy & Zomato</p>
+            </div>
+        </div>
+
+        <!-- Social -->
+        <div class="social">
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="WhatsApp">💬</a>
+        </div>
+
+        <footer>
+            <p>© 2026 Your Ice Cream Co. | Made with ❤️ and a lot of cream</p>
+        </footer>
+    </div>
+
+    <script>
+        // Generate falling sprinkles
+        const sprinkleColors = ['#ff6b9d', '#c06c84', '#6c5b7b', '#f8b195', '#f67280', '#355c7d'];
+        for (let i = 0; i < 30; i++) {
+            const sprinkle = document.createElement('div');
+            sprinkle.className = 'sprinkle';
+            sprinkle.style.left = Math.random() * 100 + '%';
+            sprinkle.style.backgroundColor = sprinkleColors[Math.floor(Math.random() * sprinkleColors.length)];
+            sprinkle.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            sprinkle.style.animationDelay = Math.random() * 10 + 's';
+            sprinkle.style.transform = `rotate(${Math.random() * 360}deg)`;
+            document.body.appendChild(sprinkle);
+        }
+
+        // Countdown Timer - set your launch date here
+        const launchDate = new Date('2027-03-01T10:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML = '<h2 style="color:#d63384;">We are LIVE! 🎉</h2>';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Signup form
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('emailInput').value;
+            // Here you would send the email to your backend / Google Sheets / Mailchimp
+            console.log('New signup:', email);
+            document.getElementById('successMsg').style.display = 'block';
+            document.getElementById('emailInput').value = '';
+            setTimeout(() => {
+                document.getElementById('successMsg').style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
